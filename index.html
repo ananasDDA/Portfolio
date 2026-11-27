@@ -513,6 +513,10 @@
   body.pinned .fork-btn.on { cursor: default; pointer-events: none; }
   body.pinned .fork-note.multi, .fork-note.single { display: none; }
   body.pinned .fork-note.single { display: block; }
+  /* devops is reachable only through /devops: hidden from the fork and the download row otherwise */
+  .fork-btn.fk4, .cv-dl-row a[data-dl="devops"] { display: none; }
+  body.pinned .fork-btn.fk4.on { display: flex; top: 50%; }
+  body.pinned .cv-dl-row a[data-dl="devops"].on { display: flex; }
   .fork-note {
     font-size: 14.5px; line-height: 1.62; color: rgba(245,245,247,0.55);
     max-width: 60ch; margin-bottom: clamp(26px, 3.4vw, 42px); text-wrap: pretty;
@@ -1711,6 +1715,10 @@
               <span class="fdot"></span>
               <span class="ftxt"><b data-i18n-cv="tb3">AI / LLM Engineer</b></span>
             </button>
+            <button data-track-btn="devops" class="fork-btn fk4">
+              <span class="fdot"></span>
+              <span class="ftxt"><b data-i18n-cv="tb4">DevOps Engineer</b></span>
+            </button>
           </div>
         </div>
       </div>
@@ -1765,7 +1773,7 @@
         <header>
           <div class="job-co">R7</div>
           <div class="job-role" data-i18n-cv="j1r">Lead AQA — Corporate Server</div>
-          <div class="job-when">02/2025 — NOW</div>
+          <div class="job-when" data-i18n-cv="j1t">02/2025 — NOW</div>
           <p class="job-what" data-i18n-cv="j1w">One of the two vendors that replaced Microsoft 365 across Russian government and enterprise. Corporate Server is the <b>direct analogue of Google Workspace · Microsoft 365</b> — self-hosted on the customer's own metal.</p>
         </header>
         <div>
@@ -1789,7 +1797,7 @@
         <header>
           <div class="job-co">Avroid</div>
           <div class="job-role" data-i18n-cv="j2r">AQA Engineer</div>
-          <div class="job-when">03/2024 — 02/2025</div>
+          <div class="job-when" data-i18n-cv="j2t">03/2024 — 02/2025</div>
           <p class="job-what" data-i18n-cv="j2w">Part of Fplus, one of Russia's largest IT holdings. The product is the <b>direct analogue of Windows Subsystem for Android</b> — Android apps running in isolated containers inside a mobile Linux OS.</p>
         </header>
         <div>
@@ -1808,7 +1816,7 @@
         <header>
           <div class="job-co">MyOffice</div>
           <div class="job-role" data-i18n-cv="j3r">QA Engineer — Release Acceptance</div>
-          <div class="job-when">08/2022 — 03/2024</div>
+          <div class="job-when" data-i18n-cv="j3t">08/2022 — 03/2024</div>
           <p class="job-what" data-i18n-cv="j3w">The market leader in Russian office software and the <b>direct analogue of Microsoft Office</b> — the default suite across federal ministries and the country's largest enterprises, on web, desktop and mobile.</p>
         </header>
         <div>
@@ -2233,6 +2241,7 @@
             <a data-dl="aqa" href="uploads/Dorokhov_AQA_EN.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><b data-i18n-cv="tb1">Senior / Lead AQA</b><em class="dl-lang">EN</em></a>
             <a data-dl="pm" href="uploads/Dorokhov_PM_EN.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><b data-i18n-cv="tb2">Product Manager · AI</b><em class="dl-lang">EN</em></a>
             <a data-dl="ml" href="uploads/Dorokhov_ML_EN.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><b data-i18n-cv="tb3">AI / LLM Engineer</b><em class="dl-lang">EN</em></a>
+            <a data-dl="devops" href="uploads/Dorokhov_DEVOPS_EN.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><b data-i18n-cv="tb4">DevOps Engineer</b><em class="dl-lang">EN</em></a>
           </div>
         </div>
       </div>
@@ -2931,10 +2940,134 @@
   [CV_AQA_EN, CV_PM_EN, CV_ML_EN].forEach(d => Object.assign(d, FORK_EN));
   [CV_AQA_RU, CV_PM_RU, CV_ML_RU].forEach(d => Object.assign(d, FORK_RU));
 
+  // DevOps track: reachable only through /devops, copy follows the DevOps resume.
+  // Starts from the English markup so every key is defined, then overrides.
+  const CV_DEVOPS_EN = Object.assign({}, CV_AQA_EN, {
+      "fk1": "Over four years in development, infrastructure and process automation. This is the track this link is about:",
+      "lead": "Over four years in software development, infrastructure and process automation.",
+      "ab1": "Built infrastructure from scratch several times and reworked inherited setups where slow manual processes held releases back. Built and maintained <b>CI/CD and Infrastructure as Code</b>.",
+      "ab2": "Supported production, handled incidents and ran migrations. Set up corporate and private VPN services.",
+      "t1": "QA Engineer · covered DevOps",
+      "t2": "AQA · infrastructure from scratch",
+      "t3": "Lead AQA · IaC and CI/CD",
+      "mv1": "IaC",
+      "m1": "Terraform · Ansible<br>Jenkins Job DSL",
+      "mv2": "K8s",
+      "m2": "Kubernetes<br>Docker",
+      "mv3": "CI/CD",
+      "m3": "GitLab CI · Jenkins<br>GitHub Actions",
+      "mv4": "Prod",
+      "m4": "Incidents<br>and migrations",
+      "j1r": "Lead AQA - Corporate Server",
+      "j1t": "07/2025 - NOW",
+      "j1c": "An enterprise platform with drive, document editors, mail, calendar and projects, deployed on-premise and in closed networks. Joined as the first AQA on the product and built the infrastructure and processes from scratch.",
+      "j1a": "Started with the product installer. Fixed the <b>auto-install scripts and Docker Compose configurations</b> of a multi-service platform (PostgreSQL, Redis, RabbitMQ, file storage, search, SSO, TLS).",
+      "j1b": "Moved release environment preparation from days of manual work to <b>automated rollout</b>. Ansible and Jenkins pipelines install the product on Russian and mainstream Linux distributions, online, offline and in Docker. Testing starts the day a build lands.",
+      "j1c2": "Moved Jenkins to <b>Infrastructure as Code</b> (Job DSL, Groovy). Jobs with parameters, schedules and agent bindings live in the repository and go through review. Did the same for other teams.",
+      "j1d": "Built orchestration of test runs across environments from a declarative catalog, with a results digest in Telegram. The infrastructure is reused beyond the product, mail server tests run on it without rewriting.",
+      "j1e": "Built CI on GitHub Actions with smoke, regression and artifact stages.",
+      "j1f": "Built UI and API test automation in Python, Playwright and pytest and wired it into CI.",
+      "j1g": "Hiring, mentoring, department training.",
+      "st1": "<span>Linux</span><span>Docker</span><span>Docker Compose</span><span>Ansible</span><span>Jenkins</span><span>Job DSL</span><span>Groovy</span><span>GitHub Actions</span><span>PostgreSQL</span><span>Redis</span><span>RabbitMQ</span><span>Python</span><span>Bash</span><span>Git</span>",
+      "j2r": "AQA Engineer",
+      "j2t": "03/2024 - 06/2025",
+      "j2w": "Apps for Aurora OS, the Russian mobile Linux. In parallel I worked on tasks for <b>Hyperus</b>, a Russian hyperconverged platform similar to Nutanix.",
+      "j2c": "A startup, infrastructure built from scratch.",
+      "j2a": "Built the department infrastructure from scratch, including GitLab, GitLab CI and test environments.",
+      "j2b": "Worked on Hyperus infrastructure tasks. Deployed and ran services in <b>Kubernetes</b> and described infrastructure in <b>Terraform</b>.",
+      "j2c2": "Built a support Telegram bot integrated with the CRM and the issue tracker.",
+      "j2d": "Built a RAG system over the Aurora OS documentation and an agent for the support team that reproduces scenarios on an emulator.",
+      "st2": "<span>Kubernetes</span><span>Terraform</span><span>Docker</span><span>GitLab</span><span>GitLab CI</span><span>Jenkins</span><span>Python</span><span>Linux</span>",
+      "j3r": "QA Engineer - Release Acceptance",
+      "j3t": "08/2022 - 03/2024",
+      "j3c": "Final gate on B2B products before release.",
+      "j3a": "Covered an absent DevOps engineer for six months. Ran Docker Compose environments, Python mock servers and Jenkins builds, then handed the system over to the new engineer.",
+      "j3b": "Release acceptance of B2B products, working with development, DevOps, security and customers.",
+      "j3c2": "Introduced API testing in Postman, later added Newman CLI as part of the release pipeline. It became the department standard.",
+      "st3": "<span>Docker</span><span>Docker Compose</span><span>Jenkins</span><span>Postman</span><span>Newman</span><span>Python</span><span>Linux</span>",
+      "k1": "Platform",
+      "k1v": "Linux, Docker, Docker Compose, Kubernetes",
+      "k2": "Automation",
+      "k2v": "Terraform, Ansible, GitLab CI, Jenkins (Job DSL), GitHub Actions, Bash, Python, Groovy",
+      "k3": "Observability",
+      "k3v": "Prometheus, Grafana, Loki, Sentry",
+      "k4": "Cloud and data",
+      "k4v": "AWS, Yandex Cloud, Selectel, DigitalOcean, Timeweb, PostgreSQL, Redis, RabbitMQ, S3, Kafka",
+      "k5": "Networking and access",
+      "k5v": "TCP/IP, DNS, HTTP(S), TLS, VPN, SSO, Vault",
+      "k6": "Operations",
+      "k6v": "Production support, incident analysis, migrating services and data between environments",
+      "k7": "Languages",
+      "k7v": "Russian native, English Upper-Intermediate (B2)",
+      "e2w": "Algorithms and data structures, computer architecture and operating systems, discrete mathematics.",
+      "ft": "DevOps Engineer"
+  });
+  const CV_DEVOPS_RU = Object.assign({}, CV_AQA_EN, CV_AQA_RU, {
+      "fk1": "Больше четырёх лет в разработке, инфраструктуре и автоматизации процессов. Эта ссылка про этот трек:",
+      "lead": "Больше четырёх лет занимаюсь разработкой, инфраструктурой и автоматизацией процессов.",
+      "ab1": "Несколько раз строил инфраструктуру с нуля и переделывал унаследованную, когда старые ручные процессы тормозили релизы. Развивал и поддерживал <b>CI/CD, строил Infrastructure as Code</b>.",
+      "ab2": "Сопровождал production, разбирал инциденты, занимался миграцией. Поднимал корпоративные и частные VPN-сервисы.",
+      "t1": "QA-инженер · задачи DevOps",
+      "t2": "AQA · инфраструктура с нуля",
+      "t3": "Lead AQA · IaC и CI/CD",
+      "mv1": "IaC",
+      "m1": "Terraform · Ansible<br>Jenkins Job DSL",
+      "mv2": "K8s",
+      "m2": "Kubernetes<br>Docker",
+      "mv3": "CI/CD",
+      "m3": "GitLab CI · Jenkins<br>GitHub Actions",
+      "mv4": "Prod",
+      "m4": "Инциденты<br>и миграции",
+      "j1r": "Lead AQA - Корпоративный сервер",
+      "j1t": "07/2025 - СЕЙЧАС",
+      "j1c": "Корпоративная платформа с диском, редакторами документов, почтой, календарём и проектами, ставится on-premise и в закрытые контуры. Пришёл первым AQA на продукт, инфраструктуру и процессы выстраивал с нуля.",
+      "j1a": "Начал с установщика продукта. Правил <b>скрипты автоустановки и Docker Compose конфигурации</b> многосервисной платформы (PostgreSQL, Redis, RabbitMQ, файловое хранилище, поиск, SSO, TLS).",
+      "j1b": "Перевёл подготовку стендов к релизу с нескольких дней ручной работы на <b>автоматическую раскатку</b>. Ansible и Jenkins-пайплайны ставят продукт на российские и зарубежные дистрибутивы Linux в вариантах online, offline и Docker. Тестирование стартует в день выхода сборки.",
+      "j1c2": "Перевёл Jenkins на <b>Infrastructure as Code</b> (Job DSL, Groovy). Job с параметрами, расписаниями и привязкой к агентам описаны в репозитории и проходят ревью. Сделал то же самое для других команд.",
+      "j1d": "Собрал оркестрацию прогонов по стендам из декларативного каталога, сводка по результатам приходит в Telegram. Инфраструктура переиспользуется за пределами продукта, тесты почтового сервера подключены к ней без переписывания.",
+      "j1e": "Собрал CI на GitHub Actions с этапами smoke, регресс и сохранение артефактов.",
+      "j1f": "Построил автотесты UI и API на Python, Playwright и pytest и встроил их в CI.",
+      "j1g": "Найм, менторство, обучение отдела.",
+      "st1": "<span>Linux</span><span>Docker</span><span>Docker Compose</span><span>Ansible</span><span>Jenkins</span><span>Job DSL</span><span>Groovy</span><span>GitHub Actions</span><span>PostgreSQL</span><span>Redis</span><span>RabbitMQ</span><span>Python</span><span>Bash</span><span>Git</span>",
+      "j2r": "AQA-инженер",
+      "j2t": "03/2024 - 06/2025",
+      "j2w": "Разработка приложений для ОС Аврора. Параллельно работал над задачами <b>«Гиперус»</b> (российская гиперконвергентная платформа, аналог Nutanix).",
+      "j2c": "Стартап, инфраструктура с нуля.",
+      "j2a": "Собрал инфраструктуру отдела с нуля, включая GitLab, GitLab CI и тестовые стенды.",
+      "j2b": "Работал над инфраструктурными задачами «Гиперуса». Разворачивал и сопровождал сервисы в <b>Kubernetes</b>, описывал инфраструктуру на <b>Terraform</b>.",
+      "j2c2": "Сделал Telegram-бот поддержки с интеграцией CRM и трекера.",
+      "j2d": "Собрал RAG-систему по документации ОС Аврора и агента для отдела поддержки, с воспроизведением сценария на эмуляторе.",
+      "st2": "<span>Kubernetes</span><span>Terraform</span><span>Docker</span><span>GitLab</span><span>GitLab CI</span><span>Jenkins</span><span>Python</span><span>Linux</span>",
+      "j3r": "QA-инженер - приёмочный контроль релизов",
+      "j3t": "08/2022 - 03/2024",
+      "j3c": "Выходной контроль B2B-продуктов перед релизом.",
+      "j3a": "Полгода закрывал задачи отсутствовавшего DevOps-инженера. Вёл Docker Compose окружения, мок-серверы на Python и сборки в Jenkins, затем передал систему пришедшему инженеру.",
+      "j3b": "Приёмка B2B-продуктов перед релизом, работа с разработкой, DevOps, ИБ и заказчиками.",
+      "j3c2": "Внедрил в отделе API-тестирование на Postman, позже добавил Newman CLI как часть релизного пайплайна. Это стало стандартом отдела.",
+      "st3": "<span>Docker</span><span>Docker Compose</span><span>Jenkins</span><span>Postman</span><span>Newman</span><span>Python</span><span>Linux</span>",
+      "k1": "Платформа",
+      "k1v": "Linux, Docker, Docker Compose, Kubernetes",
+      "k2": "Автоматизация",
+      "k2v": "Terraform, Ansible, GitLab CI, Jenkins (Job DSL), GitHub Actions, Bash, Python, Groovy",
+      "k3": "Наблюдаемость",
+      "k3v": "Prometheus, Grafana, Loki, Sentry",
+      "k4": "Облака и данные",
+      "k4v": "AWS, Yandex Cloud, Selectel, DigitalOcean, Timeweb, PostgreSQL, Redis, RabbitMQ, S3, Kafka",
+      "k5": "Сети и доступы",
+      "k5v": "TCP/IP, DNS, HTTP(S), TLS, VPN, SSO, Vault",
+      "k6": "Эксплуатация",
+      "k6v": "Сопровождение production, разбор инцидентов, миграции сервисов и данных между площадками",
+      "k7": "Языки",
+      "k7v": "Русский родной, английский Upper-Intermediate (B2)",
+      "e2w": "Алгоритмы и структуры данных, архитектура компьютера и операционные системы, дискретная математика.",
+      "ft": "DevOps Engineer"
+  });
+
   const CV = {
     aqa: { en: CV_AQA_EN, ru: CV_AQA_RU },
     pm:  { en: CV_PM_EN,  ru: CV_PM_RU  },
-    ml:  { en: CV_ML_EN,  ru: CV_ML_RU  }
+    ml:  { en: CV_ML_EN,  ru: CV_ML_RU  },
+    devops: { en: CV_DEVOPS_EN, ru: CV_DEVOPS_RU }
   };
   // /Portfolio/aqa (a folder stub redirects to ?track=aqa) or ?track=/#aqa
   function trackFromUrl() {
@@ -2963,7 +3096,7 @@
     const row = document.getElementById('cvDl');
     if (!row) return;
     const L = lang === 'ru' ? 'RU' : 'EN';
-    const map = { aqa: 'AQA', pm: 'PM', ml: 'ML' };
+    const map = { aqa: 'AQA', pm: 'PM', ml: 'ML', devops: 'DEVOPS' };
     row.querySelectorAll('[data-dl]').forEach(a => {
       const k = a.getAttribute('data-dl');
       a.href = 'uploads/Dorokhov_' + map[k] + '_' + L + '.pdf';

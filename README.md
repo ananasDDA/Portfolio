@@ -18,6 +18,7 @@ résumé, copy written for that role. Send the one that matches the vacancy.
 | Senior / Lead AQA | [ananasdda.github.io/Portfolio/aqa](https://ananasdda.github.io/Portfolio/aqa) |
 | Product Manager · AI | [ananasdda.github.io/Portfolio/pm](https://ananasdda.github.io/Portfolio/pm) |
 | AI / LLM Engineer | [ananasdda.github.io/Portfolio/ml](https://ananasdda.github.io/Portfolio/ml) |
+| DevOps Engineer | [ananasdda.github.io/Portfolio/devops](https://ananasdda.github.io/Portfolio/devops) |
 
 Résumé PDFs, English and Russian:
 
@@ -26,6 +27,7 @@ Résumé PDFs, English and Russian:
 | AQA | [Dorokhov_AQA_EN.pdf](uploads/Dorokhov_AQA_EN.pdf) | [Dorokhov_AQA_RU.pdf](uploads/Dorokhov_AQA_RU.pdf) |
 | PM | [Dorokhov_PM_EN.pdf](uploads/Dorokhov_PM_EN.pdf) | [Dorokhov_PM_RU.pdf](uploads/Dorokhov_PM_RU.pdf) |
 | ML | [Dorokhov_ML_EN.pdf](uploads/Dorokhov_ML_EN.pdf) | [Dorokhov_ML_RU.pdf](uploads/Dorokhov_ML_RU.pdf) |
+| DevOps | [Dorokhov_DEVOPS_EN.pdf](uploads/Dorokhov_DEVOPS_EN.pdf) | [Dorokhov_DEVOPS_RU.pdf](uploads/Dorokhov_DEVOPS_RU.pdf) |
 
 ## Who I am
 
