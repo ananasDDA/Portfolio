@@ -766,6 +766,7 @@
   .edu { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(26px, 4vw, 60px); }
   .edu-item .e-school { font-family: var(--serif); font-size: clamp(19px,2vw,25px); color: #fff; letter-spacing: -0.01em; }
   .edu-item .e-what { margin-top: 9px; font-size: 15px; line-height: 1.62; color: rgba(245,245,247,0.6); max-width: 46ch; }
+  .edu-item .e-tag:empty { display: none; }
   .edu-item .e-tag {
     display: inline-block; margin-top: 12px;
     font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em;
@@ -1671,7 +1672,7 @@
     <section class="fork" id="fork" data-active="aqa" data-screen-label="Career fork">
       <div class="fork-in">
         <p class="fork-note multi" data-i18n-cv="fk">Four years building test automation that became an internal product with AI inside. The directions I am interested in:</p>
-        <p class="fork-note single" data-i18n-cv="fk1">Four years building test automation that became an internal product with AI inside. This is the track this link is about:</p>
+        <p class="fork-note single" data-i18n-cv="fk1">Four years building test automation that became an internal product with AI inside.</p>
         <div class="fork-stage">
           <svg class="fork-d" viewBox="0 0 1000 320" preserveAspectRatio="none" aria-hidden="true">
             <path class="fb" d="M 8 160 H 380" vector-effect="non-scaling-stroke"></path>
@@ -2813,7 +2814,7 @@
     p4n: "Next project", p4m: "Internal \u00b7 Placeholder",
     p4d: "Placeholder card \u2014 no site yet, so it shows the quiet state instead of a link.",
     fk: "Four years building test automation that became an internal product with AI inside. The directions I am interested in:",
-    fk1: "Four years building test automation that became an internal product with AI inside. This is the track this link is about:",
+    fk1: "Four years building test automation that became an internal product with AI inside.",
     fd1: "Test automation as an engineering product",
     fd2: "Deciding where AI earns its cost",
     fd3: "LLMs and VLMs running in production, not in demos",
@@ -2916,7 +2917,7 @@
     p4n: "\u0421\u043b\u0435\u0434\u0443\u044e\u0449\u0438\u0439 \u043f\u0440\u043e\u0435\u043a\u0442", p4m: "\u0412\u043d\u0443\u0442\u0440\u0435\u043d\u043d\u0438\u0439 \u00b7 \u0417\u0430\u0433\u043b\u0443\u0448\u043a\u0430",
     p4d: "\u041a\u0430\u0440\u0442\u043e\u0447\u043a\u0430-\u0437\u0430\u0433\u043b\u0443\u0448\u043a\u0430 \u2014 \u0441\u0430\u0439\u0442\u0430 \u043f\u043e\u043a\u0430 \u043d\u0435\u0442, \u043f\u043e\u044d\u0442\u043e\u043c\u0443 \u0432\u043c\u0435\u0441\u0442\u043e \u0441\u0441\u044b\u043b\u043a\u0438 \u0442\u0438\u0445\u043e\u0435 \u0441\u043e\u0441\u0442\u043e\u044f\u043d\u0438\u0435.",
     fk: "\u0427\u0435\u0442\u044b\u0440\u0435 \u0433\u043e\u0434\u0430 \u0441\u0442\u0440\u043e\u0438\u043b \u0430\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0437\u0430\u0446\u0438\u044e \u0442\u0435\u0441\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u044f, \u043a\u043e\u0442\u043e\u0440\u0430\u044f \u0441\u0442\u0430\u043b\u0430 \u0432\u043d\u0443\u0442\u0440\u0435\u043d\u043d\u0438\u043c \u043f\u0440\u043e\u0434\u0443\u043a\u0442\u043e\u043c \u0441 AI \u0432\u043d\u0443\u0442\u0440\u0438. \u041c\u043d\u0435 \u0438\u043d\u0442\u0435\u0440\u0435\u0441\u043d\u044b \u043d\u0430\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u0438\u044f:",
-    fk1: "\u0427\u0435\u0442\u044b\u0440\u0435 \u0433\u043e\u0434\u0430 \u0441\u0442\u0440\u043e\u0438\u043b \u0430\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0437\u0430\u0446\u0438\u044e \u0442\u0435\u0441\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u044f, \u043a\u043e\u0442\u043e\u0440\u0430\u044f \u0441\u0442\u0430\u043b\u0430 \u0432\u043d\u0443\u0442\u0440\u0435\u043d\u043d\u0438\u043c \u043f\u0440\u043e\u0434\u0443\u043a\u0442\u043e\u043c \u0441 AI \u0432\u043d\u0443\u0442\u0440\u0438. \u042d\u0442\u0430 \u0441\u0441\u044b\u043b\u043a\u0430 \u2014 \u043f\u0440\u043e \u043d\u0430\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u0438\u0435:",
+    fk1: "\u0427\u0435\u0442\u044b\u0440\u0435 \u0433\u043e\u0434\u0430 \u0441\u0442\u0440\u043e\u0438\u043b \u0430\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0437\u0430\u0446\u0438\u044e \u0442\u0435\u0441\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u044f, \u043a\u043e\u0442\u043e\u0440\u0430\u044f \u0441\u0442\u0430\u043b\u0430 \u0432\u043d\u0443\u0442\u0440\u0435\u043d\u043d\u0438\u043c \u043f\u0440\u043e\u0434\u0443\u043a\u0442\u043e\u043c \u0441 AI \u0432\u043d\u0443\u0442\u0440\u0438.",
     fd1: "\u0410\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0437\u0430\u0446\u0438\u044f \u0442\u0435\u0441\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u044f \u043a\u0430\u043a \u0438\u043d\u0436\u0435\u043d\u0435\u0440\u043d\u044b\u0439 \u043f\u0440\u043e\u0434\u0443\u043a\u0442",
     fd2: "\u0420\u0435\u0448\u0430\u044e, \u0433\u0434\u0435 AI \u043e\u043a\u0443\u043f\u0430\u0435\u0442 \u0441\u0432\u043e\u044e \u0441\u0442\u043e\u0438\u043c\u043e\u0441\u0442\u044c",
     fd3: "LLM \u0438 VLM, \u0440\u0430\u0431\u043e\u0442\u0430\u044e\u0449\u0438\u0435 \u0432 production, \u0430 \u043d\u0435 \u0432 \u0434\u0435\u043c\u043e",
@@ -2943,7 +2944,7 @@
   // DevOps track: reachable only through /devops, copy follows the DevOps resume.
   // Starts from the English markup so every key is defined, then overrides.
   const CV_DEVOPS_EN = Object.assign({}, CV_AQA_EN, {
-      "fk1": "Over four years in development, infrastructure and process automation. This is the track this link is about:",
+      "fk1": "Over four years in development, infrastructure and process automation.",
       "lead": "Over four years in software development, infrastructure and process automation.",
       "ab1": "Built infrastructure from scratch several times and reworked inherited setups where slow manual processes held releases back. Built and maintained <b>CI/CD and Infrastructure as Code</b>.",
       "ab2": "Supported production, handled incidents and ran migrations. Set up corporate and private VPN services.",
@@ -3000,10 +3001,11 @@
       "k7": "Languages",
       "k7v": "Russian native, English Upper-Intermediate (B2)",
       "e2w": "Algorithms and data structures, computer architecture and operating systems, discrete mathematics.",
+      "e2t": "",
       "ft": "DevOps Engineer"
   });
   const CV_DEVOPS_RU = Object.assign({}, CV_AQA_EN, CV_AQA_RU, {
-      "fk1": "Больше четырёх лет в разработке, инфраструктуре и автоматизации процессов. Эта ссылка про этот трек:",
+      "fk1": "Больше четырёх лет в разработке, инфраструктуре и автоматизации процессов.",
       "lead": "Больше четырёх лет занимаюсь разработкой, инфраструктурой и автоматизацией процессов.",
       "ab1": "Несколько раз строил инфраструктуру с нуля и переделывал унаследованную, когда старые ручные процессы тормозили релизы. Развивал и поддерживал <b>CI/CD, строил Infrastructure as Code</b>.",
       "ab2": "Сопровождал production, разбирал инциденты, занимался миграцией. Поднимал корпоративные и частные VPN-сервисы.",
@@ -3060,6 +3062,7 @@
       "k7": "Языки",
       "k7v": "Русский родной, английский Upper-Intermediate (B2)",
       "e2w": "Алгоритмы и структуры данных, архитектура компьютера и операционные системы, дискретная математика.",
+      "e2t": "",
       "ft": "DevOps Engineer"
   });
 
